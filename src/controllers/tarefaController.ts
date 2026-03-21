@@ -44,7 +44,7 @@ export class TarefaController {
         if (!tarefa) {
             return res.status(404).json({ error: "Tarefa não encontrada" });
         }
-        return res.json(tarefa);~~
+        return res.json(tarefa);
     }
 
     apagarTarefa(req: Request, res: Response) {
