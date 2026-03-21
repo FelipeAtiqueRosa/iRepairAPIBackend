@@ -27,24 +27,24 @@ export class TarefaController {
         }
     }
 
-    atualizarTarefaTitle(req: Request, res: Response){
-        const { title } = req.body;
+    atualizarTarefa(req: Request, res: Response) {
         const id = Number(req.params.id);
-        const tarefa = service.atualizarTarefaTitle(id, title);
-        if (tarefa != null){
-            return res.json(tarefa);
-        }
-        return res.status(404).json({ error: "Tarefa não encontrada"});
-    }
+        const { title, completed } = req.body;
 
-    atualizarTarefaCompleted(req: Request, res: Response){
-        const { completed } = req.body;
-        const id = Number(req.params.id);
-        const tarefa = service.atualizarTarefaCompleted(id, completed);
-        if (tarefa != null){
-            return res.json(tarefa);
+        let tarefa = null;
+
+        if (title != undefined) {
+            tarefa = service.atualizarTarefaTitle(id, title);
         }
-        return res.status(404).json({ error: "Tarefa não encontrada"});
+
+        if (completed != undefined) {
+            tarefa = service.atualizarTarefaCompleted(id, completed);
+        }
+
+        if (!tarefa) {
+            return res.status(404).json({ error: "Tarefa não encontrada" });
+        }
+        return res.json(tarefa);~~
     }
 
     apagarTarefa(req: Request, res: Response) {
