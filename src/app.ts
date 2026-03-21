@@ -1,11 +1,13 @@
 import express from "express";
+import { tarefaRoutes } from "./routes/tarefaRoutes";
 
 const app = express();
 
 app.use(express.json());
 
-const PORT = 3000;
+app.use("/tasks", tarefaRoutes);
 
-app.listen(PORT, () => {
-    console.log(`Servidor rodando na porta ${PORT}`);
+
+app.listen(3000, () => {
+    console.log(`Servidor rodando na porta 3000`);
 })
