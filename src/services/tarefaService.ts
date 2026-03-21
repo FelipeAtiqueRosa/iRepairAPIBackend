@@ -2,18 +2,16 @@ import type { iTarefa } from "../domains/iTarefa";
 
 const tarefas: iTarefa[] = [];
 
-class TarefaService {
+export class TarefaService {
+    
     criarNovaTarefa(title: string) {
-        //Cria a tarefa
         const novaTarefa: iTarefa = {
             title: title,
             id: Math.random(),
             completed: false,
         }
 
-        //Coloca a tarefa no array de tarefas
         tarefas.push(novaTarefa);
-        //Retorna novaTarefa
         return novaTarefa;
     }
 
